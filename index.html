@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Carrello Spesa</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    <div id="loader-container" class="overlay-loader">
+        <div class="loader">
+            <div style="--i:0"></div>
+            <div style="--i:1"></div>
+            <div style="--i:2"></div>
+            <div style="--i:3"></div>
+            <div style="--i:4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>CARRELLO</h1>
+        
+        <div class="input-group">
+            <input type="text" id="nomeProdotto" placeholder="Nome prodotto">
+            <input type="number" id="prezzoProdotto" placeholder="Prezzo">
+            <button onclick="aggiungiProdotto()">Aggiungi</button>
+        </div>
+
+        <ul id="listaCarrello"></ul>
+
+        <div class="footer-carrello">
+            <h3>Totale: € <span id="totale">0.00</span></h3>
+        </div>
+    </div>
+
+    <footer>
+        <p>CREDITI ANIMAZIONE : <a href="https://github.com/artinmohajeri/Moving-Loading-Animation/blob/master/loading.html" target="_blank">Artin Mohajeri (GitHub)</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader-container');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1400);
+        });
+    </script>
+</body>
+</html>
